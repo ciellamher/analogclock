@@ -1,0 +1,153 @@
+/* Jimenez, Graciella Mhervie D. */
+/* 6IMODSIM CS301 */
+/* Activity 2 */
+
+/* This CSS file styles my analog clock */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Centering everything on the page with flexbox. */
+body {
+  margin: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  user-select: none; 
+}
+
+.clock-container {
+  text-align: center;
+}
+
+/* Main clock circle */
+.clock {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  border: 8px solid white;
+  border-radius: 50%; 
+  background: black;
+  margin: 0 auto 20px auto;
+  box-shadow:
+    0 0 5px #fff,
+    inset 0 0 20px #fff;
+}
+
+/* Numbers on the clock. */
+.clock .number {
+  position: absolute;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  user-select: none;
+  text-shadow: 0 0 5px #fff;
+}
+
+.clock .number::before,
+.clock .number::after {
+  content: none !important;
+}
+
+.clock .number.highlight {
+  font-size: 20px;
+  color: white;
+}
+
+/* General style for the hands. */
+.hand {
+  position: absolute;
+  background: white;
+  top: 50%;
+  left: 50%;
+  transform-origin: bottom center; /* They spin from the bottom. */
+  transform: translateX(-50%) translateY(-100%);
+  border-radius: 3px;
+  transition-timing-function: cubic-bezier(0.4, 2.08, 0.55, 0.44);
+}
+
+.hand.hour {
+  width: 8px;
+  height: 90px;
+  background: white;
+  z-index: 3;
+}
+
+.hand.minute {
+  width: 6px;
+  height: 130px;
+  background: white;
+  z-index: 4;
+}
+
+.hand.second {
+  width: 3px;
+  height: 150px;
+  background: #d81e1e;
+  z-index: 5;
+  border-radius: 2px;
+}
+
+/* Red dot in the middle. */
+.center-pin {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #d81e1e;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px #d81e1e;
+  z-index: 10;
+}
+
+/* Date box. */
+.date-box {
+  position: absolute;
+  top: 50%;
+  right: 70px;
+  transform: translateY(-50%);
+  background: rgba(255 255 255 / 0.2);
+  border: 1.5px solid grey;
+  padding: 5px 12px;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  user-select: none;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  z-index: 7;
+  font-family: monospace;
+}
+
+@media (max-width: 400px) {
+  .clock {
+    width: 280px;
+    height: 280px;
+  }
+  .clock .number {
+    font-size: 18px;
+  }
+  .hand.hour {
+    height: 70px;
+    width: 6px;
+  }
+  .hand.minute {
+    height: 100px;
+    width: 5px;
+  }
+  .hand.second {
+    height: 115px;
+    width: 2px;
+  }
+  .date-box {
+    right: 55px;
+    font-size: 14px;
+  }
+}
